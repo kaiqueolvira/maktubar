@@ -1,0 +1,76 @@
+/* Maktub 0.2.0: gerado por scripts/tokens.mjs a partir de tokens/maktub.tokens.json. Não edite à mão. */
+:root {
+  --sans: "Ubuntu Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "Ubuntu Sans Mono", ui-monospace, "Cascadia Mono", monospace;
+  --space-0: 0px;
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-80: 80px;
+  --rs: 6px;
+  --r: 8px;
+  --rb: 12px;
+  --rfull: 999px;
+  --g2: 1;
+  --corner: round;
+  --dur-fast: 150ms;
+  --dur-medium: 300ms;
+  --dur: 420ms;
+  --dur-event: 2400ms;
+  --spring: cubic-bezier(0.34,1.2,0.64,1);
+  --ease: cubic-bezier(0.2,0.8,0.2,1);
+  --quick: cubic-bezier(0.4,0,0.2,1);
+  --touch: 48px;
+}
+/* canto contínuo (G2): todo elemento que usa --rs, --r ou --rb leva junto corner-shape: var(--corner).
+   Pílulas e círculos também, sem exceção. Onde o navegador não tem corner-shape, o g2.js do site calcula a curva na mão. */
+@supports (corner-shape: superellipse(2)) {
+  :root { --g2: 1.6; --rs: 9.6px; --r: 12.8px; --rb: 19.2px; --corner: superellipse(1.78) }
+}
+/* tema padrão: Mocha no escuro, Latte no claro, com a cor principal Sky */
+:root {
+  color-scheme: dark;
+  --bg: #11111B;
+  --surf: #181825;
+  --surf2: #1E1E2E;
+  --ink: #CDD6F4;
+  --mute: #A6ADC8;
+  --accent: #89DCEB;
+  --on: #0B0B0B;
+  --acc2: #F5C2E7;
+  --acc3: #94E2D5;
+  --base: #11111B;
+  --line: rgba(205,214,244,0.09);
+  --ok: #A6E3A1;
+  --err: #F38BA8;
+  --warn: #F9E2AF;
+  --on-accent: #1A1625;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    color-scheme: light;
+    --bg: #EFF1F5;
+    --surf: #FFFFFF;
+    --surf2: #E6E9EF;
+    --ink: #4C4F69;
+    --mute: #63667B;
+    --accent: #006EAB;
+    --on: #FFFFFF;
+    --acc2: #D361B5;
+    --acc3: #179299;
+    --base: #BCC0CC;
+    --line: rgba(76,79,105,0.12);
+    --ok: #3B9726;
+    --err: #D20F39;
+    --warn: #BF7300;
+    --on-accent: #FFFFFF;
+  }
+}

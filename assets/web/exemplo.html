@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App de exemplo · Maktub</title>
+<!-- tema salvo antes de pintar, pra não piscar o tema errado -->
+<script>try{const s=JSON.parse(localStorage.getItem("mk-tema-vars")||"null");if(s&&!s.auto){for(const k in s.v)document.documentElement.style.setProperty(k,s.v[k]);document.documentElement.style.colorScheme=s.sc;document.documentElement.classList.add("w-"+s.w)}}catch{}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu+Sans:wght@400;500;600;700&family=Ubuntu+Sans+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/fill/style.css">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="maktub.css">
+<style>
+  html, body { margin: 0; height: 100% }
+  body { font: 16px/1.5 var(--sans); color: var(--ink); background: var(--bg) }
+  .wall { min-height: 100%; padding: 32px; display: grid; place-items: center }
+  .janela { width: min(1080px, 100%); display: grid; grid-template-columns: 220px 1fr; grid-template-rows: 1fr auto; overflow: hidden; min-height: 620px }
+  .lado { padding: 6px; display: grid; align-content: start; gap: 2px }
+  .lado .lh { font-size: 13px; color: var(--mute); padding: 10px 10px 4px }
+  /* painel de conteúdo: sólido, dentro do vidro; canto de dentro = canto de fora − vão */
+  .conteudo { margin: 6px 6px 6px 0; border-radius: calc(var(--rb) - 6px); background: var(--solid); box-shadow: inset 0 0 0 1px var(--line); padding: 24px; display: grid; gap: 20px; align-content: start; overflow: auto }
+  .conteudo h1 { margin: 0; font-size: 28px; line-height: 1.2; letter-spacing: -.01em }
+  .topo { display: flex; align-items: center; gap: 12px; flex-wrap: wrap } .topo .esp { flex: 1 }
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px }
+  .sbar { grid-column: 1 / -1 }
+  @media (max-width: 760px) { .wall { padding: 0 } .janela { grid-template-columns: 1fr; border-radius: 0 } .lado { display: none } .conteudo { margin: 6px } }
+</style>
+</head>
+<body>
+<div class="wall">
+  <div class="g grosso janela">
+    <nav class="lado" aria-label="Principal">
+      <div class="lh">App</div>
+      <a class="li on" aria-current="true" href="#"><i class="ph-fill ph-house"></i>Início</a>
+      <a class="li" href="#"><i class="ph ph-folder"></i>Projetos<span class="end">12</span></a>
+      <a class="li" href="#"><i class="ph ph-chart-bar"></i>Relatórios</a>
+      <a class="li" href="#" id="abrir-tema"><i class="ph ph-palette"></i>Tema</a>
+    </nav>
+    <main class="conteudo">
+      <div class="topo">
+        <h1>Projetos</h1><span class="esp"></span>
+        <div class="bgroup" role="group" aria-label="Visualização">
+          <button class="btn" aria-pressed="true"><i class="ph-fill ph-list"></i>Lista</button>
+          <button class="btn" aria-pressed="false"><i class="ph ph-squares-four"></i>Grade</button>
+        </div>
+        <button class="btn pri"><i class="ph ph-plus"></i>Novo projeto</button>
+      </div>
+      <div class="alert warn" role="status"><i class="ph ph-warning"></i><div><b>1 projeto atrasado</b><p>O relatório mensal passou do prazo ontem.</p></div><button class="btn gh p ico" aria-label="Fechar"><i class="ph ph-x"></i></button></div>
+      <div class="cards">
+        <article class="card"><i class="ic ph ph-rocket-launch"></i><h3>Lançamento</h3><p>Site novo e campanha.</p><div class="chips"><span class="chip">Web</span><span class="chip">iOS</span></div><div class="pbar"><b style="width:72%"></b></div><div class="meta"><span>72% pronto</span><span>há 2 h</span></div></article>
+        <article class="card"><i class="ic ph ph-chart-line-up"></i><h3>Relatório mensal</h3><p>Fechamento de novembro.</p><div class="chips"><span class="tag err"><i class="ph-bold ph-x-circle"></i>Atrasado</span></div><div class="pbar"><b style="width:45%"></b></div><div class="meta"><span>45% pronto</span><span>ontem</span></div></article>
+        <article class="card"><i class="ic ph ph-users-three"></i><h3>Time</h3><p>Três pessoas no projeto.</p><div class="avs"><span class="av s">AL</span><span class="av s" style="--c:var(--ok)">MR</span><span class="av s" style="--c:var(--warn)">KS</span></div><div class="meta"><span class="tag ok"><i class="ph-bold ph-check-circle"></i>Em dia</span><span>há 3 dias</span></div></article>
+      </div>
+      <div class="field"><label for="busca">Buscar</label><div class="inp"><i class="ph ph-magnifying-glass"></i><input id="busca" placeholder="Nome do projeto"><kbd>Ctrl K</kbd></div></div>
+    </main>
+    <div class="sbar"><span class="m">NORMAL</span><span class="b">main</span><span class="sp"></span><span class="ok">● sincronizado</span><span>UTF-8</span><span class="b">72%</span></div>
+  </div>
+</div>
+
+<dialog class="dlg g" id="dlg-tema" aria-labelledby="dlg-tema-t">
+  <div class="bd"><h2 id="dlg-tema-t">Tema</h2><div id="tema"></div></div>
+  <div class="ft"><button class="btn pri" onclick="this.closest('dialog').close()">Pronto</button></div>
+</dialog>
+
+<script type="module">
+  import "./theme.js";
+  import "./walls.js";
+  import "./motion.js";
+  import "./g2.js";
+  import { montarPainelTema } from "./painel-tema.js";
+  montarPainelTema(document.getElementById("tema"));
+  // grupo de botões: escolhido = aria-pressed + ícone cheio (o motion.js desliza o fundo)
+  document.querySelectorAll(".bgroup").forEach((g) => g.addEventListener("click", (e) => {
+    const b = e.target.closest(".btn"); if (!b) return;
+    g.querySelectorAll(".btn").forEach((x) => { const on = x === b; x.setAttribute("aria-pressed", on); const i = x.querySelector("i"); if (i) { i.classList.toggle("ph-fill", on); i.classList.toggle("ph", !on); } });
+  }));
+  document.getElementById("abrir-tema").addEventListener("click", (e) => { e.preventDefault(); document.getElementById("dlg-tema").showModal(); });
+</script>
+</body>
+</html>

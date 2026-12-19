@@ -1,0 +1,51 @@
+/* Maktub 0.2.0 · Automático: gerado a partir de maktub.tokens.json. Não edite à mão. */
+/* Tailwind 4: @import "tailwindcss"; e depois este arquivo. Classes: bg-mk-bg, text-mk-ink, rounded-mk, ... */
+@theme {
+  --color-mk-bg: #11111B;
+  --color-mk-surf: #181825;
+  --color-mk-surf2: #1E1E2E;
+  --color-mk-ink: #CDD6F4;
+  --color-mk-mute: #A6ADC8;
+  --color-mk-accent: #89DCEB;
+  --color-mk-on: #1A1625;
+  --color-mk-acc2: #F5C2E7;
+  --color-mk-acc3: #94E2D5;
+  --color-mk-base: #11111B;
+  --color-mk-line: rgba(205,214,244,0.09);
+  --color-mk-ok: #A6E3A1;
+  --color-mk-err: #F38BA8;
+  --color-mk-warn: #F9E2AF;
+  --font-mk: "Ubuntu Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mk-mono: "Ubuntu Sans Mono", ui-monospace, "Cascadia Mono", monospace;
+  --radius-mk-s: 6px;
+  --radius-mk: 8px;
+  --radius-mk-l: 12px;
+  --ease-mk-spring: cubic-bezier(0.34, 1.2, 0.64, 1);
+  --spacing: 4px;
+}
+/* canto contínuo (G2): use corner-mk junto com rounded-mk (ex.: rounded-mk corner-mk). Sem corner-shape no navegador, fica o canto de círculo */
+:root { --corner-mk: round }
+@supports (corner-shape: superellipse(2)) {
+  :root { --radius-mk-s: 9.6px; --radius-mk: 12.8px; --radius-mk-l: 19.2px; --corner-mk: superellipse(1.78) }
+}
+@utility corner-mk {
+  corner-shape: var(--corner-mk);
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --color-mk-bg: #EFF1F5;
+    --color-mk-surf: #FFFFFF;
+    --color-mk-surf2: #E6E9EF;
+    --color-mk-ink: #4C4F69;
+    --color-mk-mute: #63667B;
+    --color-mk-accent: #006EAB;
+    --color-mk-on: #FFFFFF;
+    --color-mk-acc2: #D361B5;
+    --color-mk-acc3: #179299;
+    --color-mk-base: #BCC0CC;
+    --color-mk-line: rgba(76,79,105,0.12);
+    --color-mk-ok: #3B9726;
+    --color-mk-err: #D20F39;
+    --color-mk-warn: #BF7300;
+  }
+}
